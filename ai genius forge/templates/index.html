@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Health Assessment Form</title>
+  <style>
+      .bg{
+        background-color: #4158D0;
+        background-image: linear-gradient(43deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
+        height: 100%;
+        margin: 10px;
+        padding: 20px;
+        color: whitesmoke;
+ }
+ .q-alighn{
+    display: flex;
+    
+ }
+ .q-alighn{
+    display: flex;
+    margin: 20px;
+    align-items: center;
+
+
+}
+
+form{
+    margin: 30px;
+    padding: 10px;
+
+}
+label{
+    margin: 10px;
+}
+button{
+    background-color: blue;
+    color: aliceblue;
+    border-radius: 20px;
+    padding: 10px;
+    border: 20px solid white;
+}
+  </style>
+</head>
+
+<body>
+<div class="bg">
+    <form action="{{ url_for('process_form')}}" method="post">
+        <div class="q-alighn">
+            <label for="q1">1. Do you have high blood pressure?</label>
+            <div>
+                <select name="highbp" id="q1">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q2">2. Do you have high cholesterol?</label>
+            <div>
+                <select name="highchol" id="q2">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q3">3. Do you check for cholesterol in the past 5 years?</label>
+            <div>
+                <select name="cholcheck" id="q3">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q4">4. Enter your BMI or enter weight and height:</label>
+            <div>
+                <input type="text" id="q4" name="bmi">
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q5">5. Have you smoked at least 100 cigarettes in your entire life?</label>
+            <div>
+                <select name="smoker" id="q5">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q6">6. Have you ever had a stroke?</label>
+            <div>
+                <select name="stroke" id="q6">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q7">7. Do you have any heart-related disease such as coronary heart disease or myocardial
+                infarction?</label>
+            <div>
+                <select name="heart" id="q7">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q8">8. Do you do physical activity in the past 30 days not including job?</label>
+            <div>
+                <select name="physact" id="q8">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q9">9. Do you eat at least one fruit per day?</label>
+            <div>
+                <select name="fruit" id="q9">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+
+            <label for="q10">10. Do you eat at least one vegetable per day?</label>
+            <div>
+                <select name="veggie" id="q10">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q11">11. Are you a heavy drinker?</label>
+            <div>
+                <select name="drinker" id="q11">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q12">12. Do you have any kind of health care coverage?</label>
+            <div>
+                <select name="health" id="q12">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q13">13. How would you rate your health in general? (on a scale of 1 to 5)</label>
+            <div>
+                <select name="genhlth" id="q13">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q14">14. In the past 30 days, how many days was your mental health not good? (on a scale
+                of 1 to 5)</label>
+            <div>
+                <select name="menthlth" id="q14">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q15">15. In the past 30 days, how many days was your physical health not good? (on a
+                scale of 1 to 5)</label>
+            <div>
+                <select name="physhlth" id="q15">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q16">16. Do you have serious difficulty walking or climbing stairs?</label>
+            <div>
+                <select name="diffwalk" id="q16">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="q17">17. What is your gender?</label>
+            <div>
+                <select name="sex" id="q17">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="age">18. Enter your age:</label>
+            <div>
+                <input type="number" id="q18" name="age">
+            </div>
+        </div>
+
+        <div class="q-alighn">
+            <label for="income">19. Enter your income (in USD):</label>
+            <div>
+                <input type="number" id="q19" name="income">
+            </div>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <br>
+    <br>
+    {{ prediction_text }}
+</div>
+
+<script src="scripts.js"></script>
+</body>
+
+</html>

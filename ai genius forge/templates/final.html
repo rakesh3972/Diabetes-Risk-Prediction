@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction Form</title>
+    <style>
+        /* CSS styling can be added here */
+        /* CSS styling can be added here */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            background-image: url("https://cdn.pixabay.com/photo/2017/04/05/04/44/background-2203989_960_720.jpg");
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            margin: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            flex: 5;
+            /* Equal width for labels */
+        }
+
+        select,
+        input[type="text"],
+        input[type="number"] {
+            flex: 1;
+            /* Equal width for input fields */
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="submit"] {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        .container{
+            overflow-y: auto;
+            background-color: transparent;
+            backdrop-filter: blur(20x);
+            color: white;
+        }
+        .ans1{
+            color: red;
+            font-family: "Roboto";
+            font-weight: bold;
+            font-size: 30px;
+            text-align: center;
+            margin: 5px;
+        }
+        .ans{
+            color:green;
+            font-family: "Roboto";
+            font-weight: bold;
+            font-size: 30px;
+            text-align: center;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Diabetes Risk Prediction</h1>
+    </div>
+    <div class="container">
+        <form action="{{ url_for('predict') }}" method="POST" id="myForm">
+            <div class="display">
+                <div class="form-group">
+                    <label for="high_bp">1. Do you have high blood pressure?</label>
+                    <select id="high_bp" name="HighBP" required = True>
+                        <option value="" disabled selected>Select</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="high_cholesterol">2. Do you have high cholesterol?</label>
+                    <select id="high_cholesterol" name="HighChol" required = True>
+                        <option value="" disabled selected>Select</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="check_chol_past_5_years">3. Do you check for cholesterol in the past 5 years?</label>
+                <select id="check_chol_past_5_years" name="CholCheck"required = True>
+                    <option value="" disabled selected>Select</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="bmi_or_weight_height">4. Enter BMI or enter weight and height:</label>
+                <input type="number" id="bmi_or_weight_height" name="BMI" placeholder="Enter a value"required = True>
+            </div>
+
+            <div class="form-group">
+                <label for="smoked_100_cigarettes">5. Have you smoked at least 100 cigarettes in your entire
+                    life?</label>
+                <select id="smoked_100_cigarettes" name="Teetotaler"required = True>
+                    <option value="" disabled selected >Select</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="ever_had_stroke">6. Have you ever had a stroke?</label>
+                <select id="ever_had_stroke" name="HeartProblem"required = True>
+                    <option value="" disabled selected>Select</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="physical_activity">7. Do you do physical activity in the past 30 days not including
+                    job?</label>
+                <select id="physical_activity" name="PhysHlth"required = True>
+                    <option value="" disabled selected>Select</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="fruit_per_day">8. Do you eat at least one fruit per day?</label>
+                <select id="fruit_per_day" name="Fruits_Vegetables"required = True>
+                    <option value="" disabled selected>Select</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="rate_health">9. How would you rate your health in general? (1 to 5)</label>
+                <select id="rate_health" name="GenHlth"required = True>
+                    <option value="" disabled selected>Select</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value='4'>4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="mental_health_days">10. In the past 30 days, how many days was your mental health not good?
+                    (1 to 5)</label>
+                <select id="mental_health_days" name="MentHlth"required = True>
+                    <option value="" disabled selected>Select</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="difficulty_walking">11. Do you have serious difficulty walking or climbing stairs?</label>
+                <select id="difficulty_walking" name="DiffWalk"required = True>
+                    <option value="" disabled selected>Select</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="gender">12. What is your gender?</label>
+                <select id="gender" name="Sex"required = True>
+                    <option value="" disabled selected>Select</option>
+                    <option value="1">Male</option>
+                    <option value="0">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="age">13. Enter your age:</label>
+                <input type="number" id="age" name="Age" placeholder="Enter your age"required = True>
+            </div>
+
+            <div class="form-group">
+                <label for="income">14. Enter your income (in USD):</label>
+                <input type="number" id="income" name="income" placeholder="Enter your income"required = True>
+            </div>
+            <input type="submit" value="Submit" id="submit">
+        </form>
+        <div class="ans">
+        
+            {{ predicted_text1 }}
+            
+        </div>
+        <div class="ans1">
+            {{ predicted_text2 }}
+        </div>
+    </div>
+    <script src="script.js">
+        const myFormEl = document.getElementById("myForm")
+        myFormEl.addEventListener('submit', function (event) {
+            event.preventDefault();
+        
+        })
+    </script>
+</body>
+
+</html>

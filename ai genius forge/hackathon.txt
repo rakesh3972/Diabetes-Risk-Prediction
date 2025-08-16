@@ -1,0 +1,19 @@
+1. do you have high bp? Dropdown - Yes, No
+2. do you have high cholestrol? dropdown - yes, no
+3. do you check for chol in past 5 years? - dropdown yes, no
+4. enter bmi or enter weight and height - (enter a value)
+5. have you smoked atleast 100 cigarettes in your entire life? dropdown yes no
+6. have you ever had a stroke? dropdown yes no
+7. do you have any heart related disease such as coronary heart disease or myocardia infarction? dropdown yes no
+8. do you do physical acitivity in past 30 days not including job? dropdown 
+9. do you eat atleast one fruit per day? dropdown
+10. do you eat atleast one vegetable per day? dropdown
+11. are you a heavy drinker (extra - if youre men having more than 14 drinks per week and for women having more than 7 drinks per week)? dropdown 
+12. do you have any kind of health care coverage (extra - including health insurance, such as HMO)? dropdown
+13. How would rate your health in general? (on a scale of 1 to 5)
+14. in the past 30 days, how may days was your mental health on not good? (on a scale of 1 to 5)
+15. in the past 30 days, how many days was your physical health not good? (on a scale of 1 to 5)
+16. do you have serious difficulty walking or climbing stairs? dropdown yes or no
+17. What is your gender? dropdown male or female
+18. enter your age: 
+19. enter your income( in usd ): 
